@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "second-read"
+version = "0.1.0"
+description = "Check every quote, name and number in a draft against its sources. Local, open source, never rewrites the text."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+  "rapidfuzz>=3.6",
+  "pypdf>=4.0",
+  "python-docx>=1.1",
+  "trafilatura>=1.8",
+  "httpx>=0.27",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "dnspython>=2.6",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+nlp = ["spacy>=3.7", "fastembed>=0.3"]
+audio = ["faster-whisper>=1.0", "av<16"]  # av 16+ breaks faster-whisper 1.2 decode_audio
+dev = ["pytest>=8"]
+
+[project.scripts]
+second-read = "secondread.cli:main"
+source-check = "sourcecheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+secondread = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: downloads or runs the embedding model"]

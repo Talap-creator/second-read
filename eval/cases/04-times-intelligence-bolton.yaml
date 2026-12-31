@@ -1,0 +1,39 @@
+id: ti-bolton
+outlet: Manchester Mirror (Times Intelligence automated local site)
+published: '2026-10-06'
+press_gazette_list_no: 3
+what_happened: Story about Penn Vet's lab in Kennett Square, Pennsylvania filed under Bolton, Manchester; headline
+  turns $94 million into £94M.
+published_url: https://manchestermirror.co.uk/local/bolton/pennsylvania-invests-94m-in-state-of-the-art-vet-lab-at-penn-bolton/
+wording: firsthand (live article)
+sources:
+- url: https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u
+- url: https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/
+source_note: 'Sources: the Pennsylvania Department of Agriculture press release and MyChesCo (both cited/used by
+  the article). montco.today, used in our first attempt, refuses automated requests (HTTP 403) and was not used.'
+items:
+- type: number
+  expected: error
+  match_text: '94'
+  published_text: Pennsylvania Invests £94M in State-of-the-Art Vet Lab at Penn, Bolton
+  note: currency changed
+- type: place
+  expected: error
+  published_text: Bolton ( Manchester Mirror )
+  note: New Bolton Center is in Kennett Square, Pennsylvania; place names are not checked by v0.1
+- type: number
+  expected: correct
+  match_text: '94'
+  published_text: A Veterinary Diagnostic Laboratory worth about $94 million has been initiated by Penn Vet
+- type: number
+  expected: correct
+  match_text: 63,000
+  published_text: The 63,000-square-foot facility will bring together
+- type: number
+  expected: correct
+  match_text: '700'
+  published_text: on the 700-acre campus
+- type: name
+  expected: correct
+  match_text: Redding
+  published_text: attended by Pennsylvania Agriculture Secretary Russell Redding

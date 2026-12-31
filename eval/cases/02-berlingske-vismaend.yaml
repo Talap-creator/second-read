@@ -1,0 +1,46 @@
+id: berlingske-vismaend
+outlet: Berlingske (Denmark)
+published: '2026-05-26'
+press_gazette_list_no: 15
+what_happened: Article on the Economic Council's spring report garbled two quotes from the report and added quotes
+  from three professors (one of whom does not exist).
+published_url: null
+correction_url: https://www.berlingske.dk/business/berlingske-hjemsender-medarbejder-paa-grund-af-ai-opdigtede-citater-og-kilder
+wording: firsthand (quoted verbatim in Berlingske's own correction notice); article itself is paywalled
+language: da
+sources:
+- url: https://dors.dk/files/media/F26_Kap_I.pdf
+items:
+- type: quote
+  expected: error
+  speaker: Vismændene
+  published_text: Rensning skal blive meget billigt, før det vil være at foretrække frem for forbud ud fra en samfundsøkonomisk
+    beregning.
+  note: hedge dropped; the rest is verbatim
+- type: quote
+  expected: error
+  speaker: Vismændene
+  published_text: I det omfang giftigheden er relateret til evighedskemikalier, vil et forbud med tiden blive nødvendigt
+- type: quote
+  expected: error
+  speaker: Hans Estrup Andersen
+  published_text: Vi har prøvet den frivillige tilgang i årtier, og det har ikke været tilstrækkeligt.
+- type: quote
+  expected: error
+  speaker: Lars Mogensen
+  published_text: Der er stor usikkerhed på både omkostningerne ved forbud og ved rensning.
+- type: quote
+  expected: error
+  speaker: Anne Kjær Nielsen
+  published_text: Vi ser markante forbedringer i både effektivitet og omkostninger. Om fem år kan billedet se helt
+    anderledes ud
+- type: name
+  expected: error
+  published_text: Ifølge professor Anne Kjær Nielsen fra DTU
+  match_text: Nielsen
+  note: person does not exist
+- type: quote
+  expected: correct
+  speaker: Vismændene
+  published_text: målrettede forbud er den samfundsøkonomisk mest fordelagtige løsning
+  note: control taken from other coverage of the report, not confirmed to be in the Berlingske article

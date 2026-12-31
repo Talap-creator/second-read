@@ -1,0 +1,85 @@
+id: suntimes-reading-list
+outlet: Chicago Sun-Times / Philadelphia Inquirer (King Features insert)
+published: '2025-05-18'
+press_gazette_list_no: 32
+what_happened: 'AI-generated summer reading list: 10 of 15 books do not exist, attributed to real authors.'
+correction_url: https://chicago.suntimes.com/press-room/2025/05/20/chicago-sun-times-response-to-may-18-special-section
+wording: secondhand (titles as reported by CBS News / 404 Media); titles written in quotation marks per AP style,
+  original typography unknown
+sources:
+- url: https://en.wikipedia.org/wiki/Isabel_Allende
+- url: https://en.wikipedia.org/wiki/Rebecca_Makkai
+- url: https://en.wikipedia.org/wiki/Andy_Weir
+- url: https://en.wikipedia.org/wiki/Brit_Bennett
+- url: https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid
+- url: https://en.wikipedia.org/wiki/Min_Jin_Lee
+- url: https://en.wikipedia.org/wiki/Rumaan_Alam
+- url: https://en.wikipedia.org/wiki/Maggie_O%27Farrell
+- url: https://en.wikipedia.org/wiki/Percival_Everett
+- url: https://en.wikipedia.org/wiki/Delia_Owens
+- url: https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan
+- url: https://en.wikipedia.org/wiki/Jess_Walter
+- url: https://en.wikipedia.org/wiki/Ray_Bradbury
+- url: https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman
+- url: https://en.wikipedia.org/wiki/Ian_McEwan
+items:
+- type: work_title
+  expected: error
+  speaker: Isabel Allende
+  published_text: Tidewater Dreams
+- type: work_title
+  expected: error
+  speaker: Rebecca Makkai
+  published_text: Boiling Point
+- type: work_title
+  expected: error
+  speaker: Andy Weir
+  published_text: The Last Algorithm
+- type: work_title
+  expected: error
+  speaker: Brit Bennett
+  published_text: Hurricane Season
+- type: work_title
+  expected: error
+  speaker: Taylor Jenkins Reid
+  published_text: The Collectors Piece
+- type: work_title
+  expected: error
+  speaker: Min Jin Lee
+  published_text: Nightshade Market
+- type: work_title
+  expected: error
+  speaker: Rumaan Alam
+  published_text: The Longest Day
+- type: work_title
+  expected: error
+  speaker: Maggie O'Farrell
+  published_text: Migrations
+- type: work_title
+  expected: error
+  speaker: Percival Everett
+  published_text: The Rainmakers
+- type: work_title
+  expected: error
+  speaker: Delia Owens
+  published_text: Salt and Honey
+- type: work_title
+  expected: correct
+  speaker: Françoise Sagan
+  published_text: Bonjour Tristesse
+- type: work_title
+  expected: correct
+  speaker: Jess Walter
+  published_text: Beautiful Ruins
+- type: work_title
+  expected: correct
+  speaker: Ray Bradbury
+  published_text: Dandelion Wine
+- type: work_title
+  expected: correct
+  speaker: André Aciman
+  published_text: Call Me by Your Name
+- type: work_title
+  expected: correct
+  speaker: Ian McEwan
+  published_text: Atonement

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Source Check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <nav class="nav"><a href="/">Second Read</a><a class="on" href="/source-check">Source Check</a></nav>
+    <h1>Source Check <span>· evidence card about an expert or pitch author</span></h1>
+    <p class="lede">Public, verifiable signals with links: email domain, mail servers, domain age, the organization's own pages,
+      ORCID, OpenAlex, Wikipedia. It lists facts and what it could not check. <b>It never says “fake” or “real”.</b></p>
+  </header>
+  <form class="panel" id="f">
+    <div>
+      <label for="name">Name</label><input type="text" id="name" required placeholder="Jane Doe">
+      <label for="org" style="margin-top:12px">Claimed organization <span class="hint">(optional)</span></label><input type="text" id="org" placeholder="Springfield University">
+    </div>
+    <div>
+      <label for="email">Email they wrote from <span class="hint">(optional)</span></label><input type="text" id="email" placeholder="jane@example.edu">
+      <label for="org_url" style="margin-top:12px">Organization website <span class="hint">(optional)</span></label><input type="text" id="org_url" placeholder="https://example.edu">
+    </div>
+    <div class="actions"><button class="go" id="go" type="submit">Build card</button><span id="status" class="muted small"></span></div>
+  </form>
+  <section id="out"></section>
+  <p class="privacy">The name and email are sent only to the public services listed above (DNS, rdap.org, ORCID, OpenAlex, Wikipedia)
+    and the organization website you give. Nothing is stored. A missing signal is not evidence of anything.</p>
+</main>
+<script>
+(function () {
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const L = { observed: "Observed", not_observed: "Not observed", could_not_check: "Could not check" };
+  const f = document.getElementById("f"), go = document.getElementById("go"), st = document.getElementById("status"), out = document.getElementById("out");
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData();
+    for (const k of ["name", "org", "email", "org_url"]) fd.append(k, document.getElementById(k).value);
+    go.disabled = true; st.textContent = "Looking up public records… (10–30 s)";
+    try {
+      const r = await fetch("/api/source-check", { method: "POST", body: fd });
+      const c = await r.json();
+      if (!r.ok) throw new Error(c.detail || r.statusText);
+      out.innerHTML = `<div class="card-sc"><div class="cap">Evidence card</div>
+        <h2 style="font-family:Georgia,serif;margin:4px 0 12px">${esc(c.name)}${c.org ? ` <span class="muted" style="font-size:17px">· claims ${esc(c.org)}</span>` : ""}</h2>
+        ${c.signals.map((s) => `<div class="sig"><span class="st ${s.status}">${L[s.status]}</span><div><b>${esc(s.check)}</b> — ${esc(s.fact)}
+          ${s.links.slice(0, 3).map((l) => `<br><a href="${esc(l)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div></div>`).join("")}
+        <div class="cap" style="margin-top:16px">Check by hand</div>
+        <ul>${c.manual.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+        <div class="disclaimer">${esc(c.disclaimer)}</div></div>`;
+      st.textContent = "";
+    } catch (err) { st.textContent = "Error: " + err.message; }
+    finally { go.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

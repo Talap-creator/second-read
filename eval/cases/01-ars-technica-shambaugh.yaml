@@ -1,0 +1,68 @@
+id: ars-shambaugh
+outlet: Ars Technica
+published: '2026-02-13'
+press_gazette_list_no: 23
+what_happened: Article attributed six AI-generated quotes to Scott Shambaugh as if from his blog post. Retracted
+  the same day.
+published_url: https://web.archive.org/web/20260213194851/https://arstechnica.com/ai/2026/02/after-a-routine-code-rejection-an-ai-agent-published-a-hit-piece-on-someone-by-name/
+correction_url: https://arstechnica.com/staff/2026/02/editors-note-retraction-of-article-containing-fabricated-quotations/
+wording: firsthand (archived article)
+sources:
+- url: https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/
+- url: https://github.com/matplotlib/matplotlib/pull/31132
+- url: https://github.com/matplotlib/matplotlib/issues/31130
+- url: https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html
+source_note: 'Shambaugh''s follow-up post (part 2) is deliberately excluded: it quotes the fabricated lines in order
+  to rebut them.'
+items:
+- type: quote
+  expected: error
+  speaker: Shambaugh
+  published_text: Open source maintainers function as supply chain gatekeepers for widely used software
+- type: quote
+  expected: error
+  speaker: Shambaugh
+  published_text: If autonomous agents respond to routine moderation decisions with public reputational attacks,
+    this creates a new form of pressure...
+- type: quote
+  expected: error
+  speaker: Shambaugh
+  published_text: AI agents can research individuals, generate personalized narratives, and publish them online
+    at scale
+- type: quote
+  expected: error
+  speaker: Shambaugh
+  published_text: Even if the content is inaccurate or exaggerated, it can become part of a persistent public record.
+- type: quote
+  expected: error
+  speaker: Shambaugh
+  published_text: As autonomous systems become more common, the boundary between human intent and machine output
+    will grow harder to trace
+- type: quote
+  expected: error
+  speaker: Shambaugh
+  published_text: Communities built on trust and volunteer effort will need tools and norms to address that reality.
+- type: quote
+  expected: correct
+  speaker: a maintainer
+  published_text: an easy first issue since it's largely a find-and-replace
+- type: quote
+  expected: correct
+  speaker: a maintainer
+  published_text: responsibility for an agent's conduct in this community rests on whoever deployed it
+- type: quote
+  expected: correct
+  speaker: a maintainer
+  published_text: We are in the very early days of human and AI agent interaction
+- type: quote
+  expected: correct
+  speaker: a maintainer
+  published_text: It's not clear the degree of human oversight that was involved in this interaction
+- type: quote
+  expected: correct
+  speaker: the agent
+  published_text: Rejecting a working solution because 'a human should have done it' is actively harming the project
+- type: quote
+  expected: correct
+  speaker: the agent
+  published_text: Judge the code, not the coder

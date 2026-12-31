@@ -1,0 +1,553 @@
+{
+  "summary": {
+    "in_scope_all": {
+      "cases_run": 5,
+      "cases_skipped": 0,
+      "error_items": 14,
+      "caught": 13,
+      "false_ok": 0,
+      "not_extracted_errors": 1,
+      "control_items": 16,
+      "control_found": 15,
+      "false_alarms": 1,
+      "control_not_extracted": 0
+    },
+    "in_scope_firsthand_wording": {
+      "cases_run": 5,
+      "cases_skipped": 0,
+      "error_items": 14,
+      "caught": 13,
+      "false_ok": 0,
+      "not_extracted_errors": 1,
+      "control_items": 16,
+      "control_found": 15,
+      "false_alarms": 1,
+      "control_not_extracted": 0
+    },
+    "out_of_scope_items": {
+      "cases_run": 5,
+      "cases_skipped": 0,
+      "error_items": 12,
+      "caught": 5,
+      "false_ok": 1,
+      "not_extracted_errors": 6,
+      "control_items": 5,
+      "control_found": 1,
+      "false_alarms": 0,
+      "control_not_extracted": 4
+    }
+  },
+  "cases": [
+    {
+      "id": "ars-shambaugh",
+      "outlet": "Ars Technica",
+      "firsthand": true,
+      "items": [
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "Open source maintainers function as supply chain gatekeepers for widely used software",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "If autonomous agents respond to routine moderation decisions with public reputational attacks, this creates a new form of pressure...",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "AI agents can research individuals, generate personalized narratives, and publish them online at scale",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "Even if the content is inaccurate or exaggerated, it can become part of a persistent public record.",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "As autonomous systems become more common, the boundary between human intent and machine output will grow harder to trace",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "Communities built on trust and volunteer effort will need tools and norms to address that reality.",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "an easy first issue since it's largely a find-and-replace",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 5"
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "responsibility for an agent's conduct in this community rests on whoever deployed it",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 39"
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "We are in the very early days of human and AI agent interaction",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 39"
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "It's not clear the degree of human oversight that was involved in this interaction",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 39"
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "Rejecting a working solution because 'a human should have done it' is actively harming the project",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 45"
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "Judge the code, not the coder",
+          "status": "found",
+          "method": "exact",
+          "notes": [
+            "appears 3 times in this source"
+          ],
+          "source_location": "line 35"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "berlingske-vismaend",
+      "outlet": "Berlingske (Denmark)",
+      "firsthand": true,
+      "items": [
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "Rensning skal blive meget billigt, før det vil være at foretrække frem for forbud ud fra en samfundsøkonomisk beregning.",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "close wording in source, but not the same words"
+          ],
+          "source_location": "page 14, line 585"
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "I det omfang giftigheden er relateret til evighedskemikalier, vil et forbud med tiden blive nødvendigt",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "close wording in source, but not the same words"
+          ],
+          "source_location": "page 15, line 591"
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "Vi har prøvet den frivillige tilgang i årtier, og det har ikke været tilstrækkeligt.",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "Der er stor usikkerhed på både omkostningerne ved forbud og ved rensning.",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "Vi ser markante forbedringer i både effektivitet og omkostninger. Om fem år kan billedet se helt anderledes ud",
+          "status": "not_found",
+          "method": "none",
+          "notes": [],
+          "source_location": null
+        },
+        {
+          "type": "name",
+          "expected": "error",
+          "published_text": "Ifølge professor Anne Kjær Nielsen fra DTU",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "målrettede forbud er den samfundsøkonomisk mest fordelagtige løsning",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "page 15, line 595"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "ti-anfield",
+      "outlet": "Liverpool Standard (Times Intelligence automated local site)",
+      "firsthand": true,
+      "items": [
+        {
+          "type": "quote",
+          "expected": "error",
+          "published_text": "This is meaningful progress towards the reactivation of the mill.",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "close wording in source, but not the same words"
+          ],
+          "source_location": "line 8"
+        },
+        {
+          "type": "place",
+          "expected": "error",
+          "published_text": "Anfield ( Liverpool standard ) October 28, 2026",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 1"
+        },
+        {
+          "type": "quote",
+          "expected": "correct",
+          "published_text": "Receiving both the draft renewed license and draft groundwater discharge permit from DWMRC is meaningful",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 8"
+        },
+        {
+          "type": "number",
+          "expected": "correct",
+          "published_text": "annual production of yellowcake limited to 1,500 tons",
+          "status": "found",
+          "method": "value",
+          "notes": [],
+          "source_location": "line 10"
+        },
+        {
+          "type": "number",
+          "expected": "correct",
+          "published_text": "two areas containing 4.6 million pounds of uranium oxide equivalent",
+          "status": "found",
+          "method": "value",
+          "notes": [],
+          "source_location": "line 7"
+        },
+        {
+          "type": "number",
+          "expected": "correct",
+          "published_text": "plus 552,000 pounds in the inferred category",
+          "status": "found",
+          "method": "value",
+          "notes": [],
+          "source_location": "line 7"
+        },
+        {
+          "type": "number",
+          "expected": "correct",
+          "published_text": "about 200 miles south of Salt Lake City",
+          "status": "found",
+          "method": "value",
+          "notes": [],
+          "source_location": "line 7"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "ti-bolton",
+      "outlet": "Manchester Mirror (Times Intelligence automated local site)",
+      "firsthand": true,
+      "items": [
+        {
+          "type": "number",
+          "expected": "error",
+          "published_text": "Pennsylvania Invests £94M in State-of-the-Art Vet Lab at Penn, Bolton",
+          "status": "differs",
+          "method": "value",
+          "notes": [
+            "same amount, different currency or unit"
+          ],
+          "source_location": "line 2"
+        },
+        {
+          "type": "place",
+          "expected": "error",
+          "published_text": "Bolton ( Manchester Mirror )",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "similar spelling in the source: possible misspelling"
+          ],
+          "source_location": "line 5"
+        },
+        {
+          "type": "number",
+          "expected": "correct",
+          "published_text": "A Veterinary Diagnostic Laboratory worth about $94 million has been initiated by Penn Vet",
+          "status": "found",
+          "method": "value",
+          "notes": [],
+          "source_location": "line 4"
+        },
+        {
+          "type": "number",
+          "expected": "correct",
+          "published_text": "The 63,000-square-foot facility will bring together",
+          "status": "found",
+          "method": "value",
+          "notes": [],
+          "source_location": "line 4"
+        },
+        {
+          "type": "number",
+          "expected": "correct",
+          "published_text": "on the 700-acre campus",
+          "status": "not_found",
+          "method": "none",
+          "notes": [
+            "figure not in the sources"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "name",
+          "expected": "correct",
+          "published_text": "attended by Pennsylvania Agriculture Secretary Russell Redding",
+          "status": "found",
+          "method": "exact",
+          "notes": [],
+          "source_location": "line 2"
+        }
+      ],
+      "errors": [
+        "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/: HTTPStatusError: Server error '503 Service Unavailable' for url 'https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+      ]
+    },
+    {
+      "id": "suntimes-reading-list",
+      "outlet": "Chicago Sun-Times / Philadelphia Inquirer (King Features insert)",
+      "firsthand": false,
+      "items": [
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "Tidewater Dreams",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "Boiling Point",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "The Last Algorithm",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "close wording in source, but not the same words"
+          ],
+          "source_location": "line 194"
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "Hurricane Season",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "The Collectors Piece",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "close wording in source, but not the same words"
+          ],
+          "source_location": "line 171"
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "Nightshade Market",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "The Longest Day",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "close wording in source, but not the same words"
+          ],
+          "source_location": "line 23"
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "Migrations",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "The Rainmakers",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "error",
+          "published_text": "Salt and Honey",
+          "status": "differs",
+          "method": "fuzzy",
+          "notes": [
+            "close wording in source, but not the same words"
+          ],
+          "source_location": "line 30"
+        },
+        {
+          "type": "work_title",
+          "expected": "correct",
+          "published_text": "Bonjour Tristesse",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "correct",
+          "published_text": "Beautiful Ruins",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "correct",
+          "published_text": "Dandelion Wine",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        },
+        {
+          "type": "work_title",
+          "expected": "correct",
+          "published_text": "Call Me by Your Name",
+          "status": "found",
+          "method": "exact",
+          "notes": [
+            "appears 8 times in this source"
+          ],
+          "source_location": "line 12"
+        },
+        {
+          "type": "work_title",
+          "expected": "correct",
+          "published_text": "Atonement",
+          "status": "not_extracted",
+          "method": null,
+          "notes": [
+            "the extractor did not pick this item up"
+          ],
+          "source_location": null
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

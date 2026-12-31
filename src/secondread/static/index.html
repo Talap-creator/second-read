@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Second Read</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <nav class="nav"><a class="on" href="/">Second Read</a><a href="/source-check">Source Check</a></nav>
+    <h1>Second Read <span>· check a draft against its sources</span></h1>
+    <p class="lede">Paste a draft or an AI summary and give it the source material. Every quote, name, title, number and date
+      is looked up and marked <b>found</b>, <b>differs</b> or <b>not found</b>. Your text is never rewritten.</p>
+  </header>
+
+  <form class="panel" id="f">
+    <div>
+      <label for="draft">Draft or AI summary</label>
+      <textarea id="draft" name="draft" required placeholder="Paste the text you want to check…"></textarea>
+    </div>
+    <div>
+      <label for="source_text">Source: paste a transcript or document <span class="hint">(optional)</span></label>
+      <textarea id="source_text" name="source_text" class="short" placeholder="Interview transcript, notes, press release…"></textarea>
+      <label for="files" style="margin-top:12px">Source files <span class="hint">.txt .docx .pdf .html (audio if the audio extra is installed)</span></label>
+      <input id="files" name="files" type="file" multiple>
+      <label for="urls" style="margin-top:12px">Source web pages <span class="hint">one URL per line; fetched from this computer</span></label>
+      <textarea id="urls" name="urls" class="short" placeholder="https://…"></textarea>
+    </div>
+    <div class="actions">
+      <button class="go" type="submit" id="go">Check</button>
+      <label class="small"><input type="checkbox" id="semantic" checked> also search by meaning (local model)</label>
+      <button class="ghost" type="button" id="example">Load example</button>
+      <button class="ghost" type="button" id="save" hidden>Save report as HTML</button>
+      <span id="status" class="muted small"></span>
+    </div>
+  </form>
+
+  <section id="out"></section>
+
+  <p class="privacy">Runs on this computer (127.0.0.1). Drafts, transcripts and files are not uploaded anywhere.
+    The only network requests are the source URLs you enter and a one-time download of the small meaning-search model.
+    “Not found” means “not in the sources you provided” — it is not a verdict that something is false.</p>
+</main>
+<script src="/static/render.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

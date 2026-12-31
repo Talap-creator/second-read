@@ -1,0 +1,41 @@
+id: ti-anfield
+outlet: Liverpool Standard (Times Intelligence automated local site)
+published: '2026-10-28'
+press_gazette_list_no: 3
+what_happened: Story about Anfield Energy's uranium mill in Utah filed under Anfield, Liverpool; the CEO quote in
+  the Key Points box is altered.
+published_url: https://liverpoolstandard.co.uk/local/anfield/anfield-energy-nears-shootaring-canyon-mill-renewal-in-utah/
+wording: firsthand (live article)
+sources:
+- url: https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/
+- url: https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc
+items:
+- type: quote
+  expected: error
+  speaker: Corey Dias
+  published_text: This is meaningful progress towards the reactivation of the mill.
+- type: place
+  expected: error
+  published_text: Anfield ( Liverpool standard ) October 28, 2026
+  note: story is about Garfield County, Utah; place names are not checked by v0.1
+- type: quote
+  expected: correct
+  speaker: Dias
+  published_text: Receiving both the draft renewed license and draft groundwater discharge permit from DWMRC is
+    meaningful
+- type: number
+  expected: correct
+  match_text: 1,500
+  published_text: annual production of yellowcake limited to 1,500 tons
+- type: number
+  expected: correct
+  match_text: '4.6'
+  published_text: two areas containing 4.6 million pounds of uranium oxide equivalent
+- type: number
+  expected: correct
+  match_text: 552,000
+  published_text: plus 552,000 pounds in the inferred category
+- type: number
+  expected: correct
+  match_text: '200'
+  published_text: about 200 miles south of Salt Lake City
