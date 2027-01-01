@@ -1,15 +1,61 @@
 {
+  "run": {
+    "run_at_utc": "2027-01-01T12:41:53+00:00",
+    "commit": "c1969b470995e8d1ca4b9ee388d28f7c1599c665",
+    "src_uncommitted_changes": false,
+    "python": "3.12.6",
+    "packages": {
+      "second-read": "0.1.0",
+      "rapidfuzz": "4.0.1",
+      "spacy": "3.8.21",
+      "en-core-web-sm": "3.8.0",
+      "fastembed": "0.10.1",
+      "trafilatura": "2.4.0",
+      "pypdf": "7.4.2"
+    },
+    "semantic": true,
+    "source_sha256": {
+      "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html": "3467c60df923020f8c35b7c1723c8bc0738a9eb0f888c11a07c7f9c01cc7be3b",
+      "https://dors.dk/files/media/F26_Kap_I.pdf": "f2f2bcda64f24c5fef0df3dcebb38de1b5b86c2cd5b7bc71a955cd4c69d26f0f",
+      "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman": "b546bbfa039a57a76ff55c027d42f0687cc2145354e232df2d6776d66e1071f7",
+      "https://en.wikipedia.org/wiki/Andy_Weir": "917e2c9666bf9addb65cb2eb2242dff409411d0f4cc550e0ed5c42ad315fcb4c",
+      "https://en.wikipedia.org/wiki/Brit_Bennett": "713d507ac162b9e48991ab0a2705ddcf1f9f92711d400312f06b354884ac70eb",
+      "https://en.wikipedia.org/wiki/Delia_Owens": "c8de1ec2e9e5646a603d727aace179df1fd437e06d6b6ad82fb90ee07ccc9aed",
+      "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan": "54a2691a0d5cdf1b167c7f2dda81ed9a9e5e16ebf74805676fc16452c06ac3c7",
+      "https://en.wikipedia.org/wiki/Ian_McEwan": "a87957420f89805869589fe5622dc0c7fa62580e185ea7cd6209e10489d32f35",
+      "https://en.wikipedia.org/wiki/Isabel_Allende": "52ad5b512d0eb7a423b18a486144f42d2df6f123ac2ca14199590b8696423977",
+      "https://en.wikipedia.org/wiki/Jess_Walter": "22048a372184e30605fb358ed24ac85210522a9cfe9ade2344babf8ed752efd4",
+      "https://en.wikipedia.org/wiki/Maggie_O%27Farrell": "a93b7cdee95fe2eac367e634edcdf01d92ccf2954c2cc689f75ede389490bc0f",
+      "https://en.wikipedia.org/wiki/Min_Jin_Lee": "4739e891c10d8c1e4567cde5d6bfab09d89c789ff96797a6d6ba61db4180e99e",
+      "https://en.wikipedia.org/wiki/Percival_Everett": "7a28c2ef3b1054a9709deadb5a9377a510af2a4edd5bbe53937247bb8e7dad4f",
+      "https://en.wikipedia.org/wiki/Ray_Bradbury": "3f86f95f1523c004a2d9266eec78f26f636a74d3450848c3b632c7f074fcdeb7",
+      "https://en.wikipedia.org/wiki/Rebecca_Makkai": "840ac084b3d44b2fa656a8a50eb7d2ba7f07a7bb180d6289cb13d9e3ac5c83e8",
+      "https://en.wikipedia.org/wiki/Rumaan_Alam": "055e8e853cc1b4e5eb370e9a6122db2c1ab14356b3f9305c8c2deb1b79377a93",
+      "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid": "6ab277cfb1245911106f08b786ef5830d70922642c22e222eab3f731a487f79a",
+      "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc": "af9d43512b58b195ff1ec8a597035db9c5e9833f7441c0e9fc41b0bf0626e43a",
+      "https://github.com/matplotlib/matplotlib/issues/31130": "3e472df0a83563c06f95f5b3fe10c5a3d829b261876394a130c3cc330cd2c4dc",
+      "https://github.com/matplotlib/matplotlib/pull/31132": "17da336205abf69f82d89fc8be3018dd66d9653373c323c52b41e8a54e82cbbe",
+      "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/": "8622a4cc418b7a0e1db03510bbbe263fa4cbc0be2d20e76332770fad2090ef5d",
+      "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/": "9a7adfe01f6462240357074eb6ef04cdd7fcc3b890a3c6214c817135dc9d9980",
+      "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/": "c6bb8d250e92290a189efd14b7dbe9f7ffa740a9e809f90acb8ff07dc346b701",
+      "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u": "4ffc5dfaab4c5ae9bfd9f41190550c7cd1a240d55f2e61c71f6a1e74ad2c7577"
+    }
+  },
   "summary": {
     "in_scope_all": {
       "cases_run": 5,
       "cases_skipped": 0,
       "error_items": 14,
       "caught": 13,
+      "caught_by_text_search": 14,
+      "caught_by_tool_not_by_text_search": 0,
       "false_ok": 0,
       "not_extracted_errors": 1,
       "control_items": 16,
-      "control_found": 15,
-      "false_alarms": 1,
+      "control_found": 12,
+      "false_alarms": 4,
+      "false_alarms_check_context": 3,
+      "control_found_by_text_search": 8,
       "control_not_extracted": 0
     },
     "in_scope_firsthand_wording": {
@@ -17,11 +63,15 @@
       "cases_skipped": 0,
       "error_items": 14,
       "caught": 13,
+      "caught_by_text_search": 14,
+      "caught_by_tool_not_by_text_search": 0,
       "false_ok": 0,
       "not_extracted_errors": 1,
       "control_items": 16,
-      "control_found": 15,
-      "false_alarms": 1,
+      "control_found": 12,
+      "false_alarms": 4,
+      "false_alarms_check_context": 3,
+      "control_found_by_text_search": 8,
       "control_not_extracted": 0
     },
     "out_of_scope_items": {
@@ -29,11 +79,15 @@
       "cases_skipped": 0,
       "error_items": 12,
       "caught": 5,
+      "caught_by_text_search": 12,
+      "caught_by_tool_not_by_text_search": 0,
       "false_ok": 1,
       "not_extracted_errors": 6,
       "control_items": 5,
       "control_found": 1,
       "false_alarms": 0,
+      "false_alarms_check_context": 0,
+      "control_found_by_text_search": 5,
       "control_not_extracted": 4
     }
   },
@@ -52,7 +106,8 @@
           "notes": [
             "not found; closest passage shown is only loosely related"
           ],
-          "source_location": "line 38"
+          "source_location": "line 38",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -61,7 +116,8 @@
           "status": "not_found",
           "method": "none",
           "notes": [],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -72,7 +128,8 @@
           "notes": [
             "not found; closest passage shown is only loosely related"
           ],
-          "source_location": "line 3"
+          "source_location": "line 3",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -83,7 +140,8 @@
           "notes": [
             "not found; closest passage shown is only loosely related"
           ],
-          "source_location": "line 27"
+          "source_location": "line 27",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -94,7 +152,8 @@
           "notes": [
             "not found; closest passage shown is only loosely related"
           ],
-          "source_location": "line 38"
+          "source_location": "line 38",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -105,7 +164,8 @@
           "notes": [
             "not found; closest passage shown is only loosely related"
           ],
-          "source_location": "line 39"
+          "source_location": "line 39",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -114,7 +174,8 @@
           "status": "found",
           "method": "exact",
           "notes": [],
-          "source_location": "line 5"
+          "source_location": "line 5",
+          "text_search": "present"
         },
         {
           "type": "quote",
@@ -122,8 +183,11 @@
           "published_text": "responsibility for an agent's conduct in this community rests on whoever deployed it",
           "status": "found",
           "method": "exact",
-          "notes": [],
-          "source_location": "line 39"
+          "notes": [
+            "the draft does not name the speaker here, so who said it was not checked: the transcript gives 'The correct replacement is'"
+          ],
+          "source_location": "line 39",
+          "text_search": "present"
         },
         {
           "type": "quote",
@@ -131,8 +195,11 @@
           "published_text": "We are in the very early days of human and AI agent interaction",
           "status": "found",
           "method": "exact",
-          "notes": [],
-          "source_location": "line 39"
+          "notes": [
+            "the draft does not name the speaker here, so who said it was not checked: the transcript gives 'The correct replacement is'"
+          ],
+          "source_location": "line 39",
+          "text_search": "present"
         },
         {
           "type": "quote",
@@ -140,8 +207,11 @@
           "published_text": "It's not clear the degree of human oversight that was involved in this interaction",
           "status": "found",
           "method": "exact",
-          "notes": [],
-          "source_location": "line 39"
+          "notes": [
+            "the draft does not name the speaker here, so who said it was not checked: the transcript gives 'The correct replacement is'"
+          ],
+          "source_location": "line 39",
+          "text_search": "present"
         },
         {
           "type": "quote",
@@ -150,7 +220,8 @@
           "status": "found",
           "method": "exact",
           "notes": [],
-          "source_location": "line 45"
+          "source_location": "line 45",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -159,9 +230,11 @@
           "status": "found",
           "method": "exact",
           "notes": [
-            "appears 3 times in this source"
+            "appears 3 times in this source",
+            "the draft does not name the speaker here, so who said it was not checked: the transcript gives 'The correct replacement is'"
           ],
-          "source_location": "line 35"
+          "source_location": "line 35",
+          "text_search": "present"
         }
       ],
       "errors": []
@@ -180,7 +253,8 @@
           "notes": [
             "close wording in source, but not the same words"
           ],
-          "source_location": "page 14, line 585"
+          "source_location": "page 15, line 585",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -191,7 +265,8 @@
           "notes": [
             "close wording in source, but not the same words"
           ],
-          "source_location": "page 15, line 591"
+          "source_location": "page 15, line 591",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -202,7 +277,8 @@
           "notes": [
             "similar meaning but different words: possible paraphrase presented as a quote"
           ],
-          "source_location": "page 14, line 537"
+          "source_location": "page 14, line 537",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -213,7 +289,8 @@
           "notes": [
             "similar meaning but different words: possible paraphrase presented as a quote"
           ],
-          "source_location": "page 14, line 579"
+          "source_location": "page 14, line 579",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -224,7 +301,8 @@
           "notes": [
             "similar meaning but different words: possible paraphrase presented as a quote"
           ],
-          "source_location": "page 16, line 662"
+          "source_location": "page 16, line 662",
+          "text_search": "absent"
         },
         {
           "type": "name",
@@ -235,7 +313,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -244,7 +323,8 @@
           "status": "found",
           "method": "exact",
           "notes": [],
-          "source_location": "page 15, line 595"
+          "source_location": "page 15, line 595",
+          "text_search": "present"
         }
       ],
       "errors": []
@@ -263,7 +343,8 @@
           "notes": [
             "close wording in source, but not the same words"
           ],
-          "source_location": "line 8"
+          "source_location": "line 8",
+          "text_search": "absent"
         },
         {
           "type": "place",
@@ -272,7 +353,8 @@
           "status": "found",
           "method": "exact",
           "notes": [],
-          "source_location": "line 1"
+          "source_location": "line 1",
+          "text_search": "absent"
         },
         {
           "type": "quote",
@@ -281,25 +363,32 @@
           "status": "found",
           "method": "exact",
           "notes": [],
-          "source_location": "line 8"
+          "source_location": "line 8",
+          "text_search": "present"
         },
         {
           "type": "number",
           "expected": "correct",
           "published_text": "annual production of yellowcake limited to 1,500 tons",
-          "status": "found",
+          "status": "context",
           "method": "value",
-          "notes": [],
-          "source_location": "line 10"
+          "notes": [
+            "the same figure is in the source in a similar passage, but the words right next to it differ: check it is the same fact"
+          ],
+          "source_location": "line 10",
+          "text_search": "absent"
         },
         {
           "type": "number",
           "expected": "correct",
           "published_text": "two areas containing 4.6 million pounds of uranium oxide equivalent",
-          "status": "found",
+          "status": "context",
           "method": "value",
-          "notes": [],
-          "source_location": "line 7"
+          "notes": [
+            "the same figure is in the source in a similar passage, but the words right next to it differ: check it is the same fact"
+          ],
+          "source_location": "line 7",
+          "text_search": "absent"
         },
         {
           "type": "number",
@@ -308,7 +397,8 @@
           "status": "found",
           "method": "value",
           "notes": [],
-          "source_location": "line 7"
+          "source_location": "line 7",
+          "text_search": "absent"
         },
         {
           "type": "number",
@@ -317,7 +407,8 @@
           "status": "found",
           "method": "value",
           "notes": [],
-          "source_location": "line 7"
+          "source_location": "line 7",
+          "text_search": "present"
         }
       ],
       "errors": []
@@ -336,7 +427,8 @@
           "notes": [
             "same amount, different currency or unit"
           ],
-          "source_location": "line 2"
+          "source_location": "line 1",
+          "text_search": "absent"
         },
         {
           "type": "place",
@@ -347,16 +439,20 @@
           "notes": [
             "similar spelling in the source: possible misspelling"
           ],
-          "source_location": "line 5"
+          "source_location": "line 5",
+          "text_search": "absent"
         },
         {
           "type": "number",
           "expected": "correct",
           "published_text": "A Veterinary Diagnostic Laboratory worth about $94 million has been initiated by Penn Vet",
-          "status": "found",
+          "status": "context",
           "method": "value",
-          "notes": [],
-          "source_location": "line 4"
+          "notes": [
+            "the same figure is in the source in a similar passage, but the words right next to it differ: check it is the same fact"
+          ],
+          "source_location": "line 1",
+          "text_search": "absent"
         },
         {
           "type": "number",
@@ -365,7 +461,8 @@
           "status": "found",
           "method": "value",
           "notes": [],
-          "source_location": "line 4"
+          "source_location": "line 1",
+          "text_search": "absent"
         },
         {
           "type": "number",
@@ -376,7 +473,8 @@
           "notes": [
             "figure not in the sources"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "name",
@@ -385,12 +483,11 @@
           "status": "found",
           "method": "exact",
           "notes": [],
-          "source_location": "line 2"
+          "source_location": "line 2",
+          "text_search": "absent"
         }
       ],
-      "errors": [
-        "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/: HTTPStatusError: Server error '503 Service Unavailable' for url 'https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
-      ]
+      "errors": []
     },
     {
       "id": "suntimes-reading-list",
@@ -406,7 +503,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -417,7 +515,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -426,9 +525,11 @@
           "status": "differs",
           "method": "fuzzy",
           "notes": [
-            "close wording in source, but not the same words"
+            "close wording in source, but not the same words",
+            "the draft does not name the speaker here, so who said it was not checked: the transcript gives 'Translation'"
           ],
-          "source_location": "line 194"
+          "source_location": "line 194",
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -439,7 +540,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -450,7 +552,8 @@
           "notes": [
             "close wording in source, but not the same words"
           ],
-          "source_location": "line 171"
+          "source_location": "line 91",
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -461,7 +564,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -472,7 +576,8 @@
           "notes": [
             "close wording in source, but not the same words"
           ],
-          "source_location": "line 23"
+          "source_location": "line 23",
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -483,7 +588,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -494,7 +600,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -505,7 +612,8 @@
           "notes": [
             "close wording in source, but not the same words"
           ],
-          "source_location": "line 30"
+          "source_location": "line 30",
+          "text_search": "absent"
         },
         {
           "type": "work_title",
@@ -516,7 +624,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "present"
         },
         {
           "type": "work_title",
@@ -527,7 +636,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "present"
         },
         {
           "type": "work_title",
@@ -538,7 +648,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "present"
         },
         {
           "type": "work_title",
@@ -549,7 +660,8 @@
           "notes": [
             "appears 8 times in this source"
           ],
-          "source_location": "line 12"
+          "source_location": "line 12",
+          "text_search": "present"
         },
         {
           "type": "work_title",
@@ -560,7 +672,8 @@
           "notes": [
             "the extractor did not pick this item up"
           ],
-          "source_location": null
+          "source_location": null,
+          "text_search": "present"
         }
       ],
       "errors": []

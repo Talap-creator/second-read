@@ -8,14 +8,15 @@ non-academics), and a wrong accusation can harm someone.
 from __future__ import annotations
 
 import datetime as dt
+import os
 import re
+import time
 import unicodedata
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 from urllib.parse import quote_plus, urljoin, urlparse
 
 import httpx
-
-import os
 
 # Wikimedia and others require a descriptive User-Agent with a project URL.
 UA = {"User-Agent": os.environ.get("SOURCECHECK_UA",
@@ -60,14 +61,30 @@ def fold(s: str) -> str:
     return re.sub(r"\s+", " ", "".join(c for c in s if not unicodedata.combining(c))).lower().strip()
 
 
+@lru_cache(maxsize=1)
+def _psl():
+    import tldextract
+
+    # bundled Public Suffix List snapshot: no network call; private suffixes (github.io) count too
+    return tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None, include_psl_private_domains=True)
+
+
 def registrable(host: str) -> str:
-    host = host.lower().strip(".")
+    """The domain an organization actually registers: bbc.co.uk, bank.com.tr, someone.github.io."""
+    host = host.lower().strip(".").split(":")[0]
     if host.startswith("www."):
         host = host[4:]
-    parts = host.split(".")
-    if len(parts) >= 3 and ".".join(parts[-2:]) in SECOND_LEVEL:
-        return ".".join(parts[-3:])
-    return ".".join(parts[-2:])
+    try:
+        r = _psl()(host)
+        dom = getattr(r, "top_domain_under_public_suffix", None) or r.registered_domain
+        if dom:
+            return dom
+    except ImportError:  # pragma: no cover - tldextract is a dependency; keep a crude fallback
+        parts = host.split(".")
+        if len(parts) >= 3 and ".".join(parts[-2:]) in SECOND_LEVEL:
+            return ".".join(parts[-3:])
+        return ".".join(parts[-2:])
+    return host
 
 
 BROWSER_UA = {"User-Agent": "Mozilla/5.0 (compatible; source-check/0.1; open-source journalism tool)"}
@@ -132,22 +149,46 @@ def check_domain_age(client: httpx.Client, domain: str, today: dt.date | None = 
         return Signal("domain registration", "could_not_check", f"RDAP lookup failed ({type(e).__name__}).", [url])
 
 
-def check_staff_pages(client: httpx.Client, name: str, org_url: str, staff_url: str | None = None) -> Signal:
+STAFF_TIMEOUT = 8.0
+STAFF_BUDGET = 40.0  # seconds for all staff-page requests together
+
+
+def _page_text(client: httpx.Client, url: str, public_only: bool) -> str | None:
+    """HTML of a page, or None. public_only (web page): refuse local/private addresses at every redirect."""
+    if public_only:
+        from secondread.sources import fetch
+
+        try:
+            ctype, body, enc, _ = fetch(url, STAFF_TIMEOUT, public_only=True, headers=BROWSER_UA, max_bytes=5 * 1024 * 1024)
+        except Exception:
+            return None
+        return body.decode(enc, "replace") if "html" in (ctype or "html") else None
+    try:
+        r = client.get(url, headers=BROWSER_UA, timeout=STAFF_TIMEOUT, follow_redirects=True)
+    except Exception:
+        return None
+    if r.status_code != 200 or "html" not in r.headers.get("content-type", "html"):
+        return None
+    return r.text
+
+
+def check_staff_pages(client: httpx.Client, name: str, org_url: str, staff_url: str | None = None,
+                      public_only: bool = False) -> Signal:
     base = org_url if "://" in org_url else "https://" + org_url
     urls = [staff_url] if staff_url else []
     urls += [urljoin(base.rstrip("/") + "/", p) for p in STAFF_PATHS]
     target = fold(name)
     surname = target.split()[-1]
     checked, surname_hits = [], []
+    t0 = time.monotonic()
     for u in dict.fromkeys(urls):
-        try:
-            r = _get(client, u, headers=BROWSER_UA)
-        except Exception:
-            continue
-        if r.status_code != 200 or "html" not in r.headers.get("content-type", "html"):
+        if time.monotonic() - t0 > STAFF_BUDGET:
+            break
+        html_text = _page_text(client, u, public_only)
+        if html_text is None:
             continue
         checked.append(u)
-        text = fold(re.sub(r"<[^>]+>", " ", r.text))
+        text = fold(re.sub(r"<[^>]+>", " ", html_text))
         if target in text:
             return Signal("organization website", "observed", f"The full name appears on {u}.", [u])
         if re.search(rf"\b{re.escape(surname)}\b", text):
@@ -243,8 +284,10 @@ def manual_links(name: str, org: str | None) -> list[tuple[str, str]]:
 
 # ------------------------------------------------------------------ top level
 def build_card(name: str, org: str | None = None, email: str | None = None, org_url: str | None = None,
-               staff_url: str | None = None, client: httpx.Client | None = None) -> Card:
-    card = Card(name=name.strip(), org=org, email=email, org_url=org_url)
+               staff_url: str | None = None, client: httpx.Client | None = None, public_only: bool = False) -> Card:
+    if not name.split():
+        raise ValueError("a name is needed")
+    card = Card(name=" ".join(name.split()), org=org, email=email, org_url=org_url)
     own = client is None
     client = client or httpx.Client()
     try:
@@ -260,7 +303,7 @@ def build_card(name: str, org: str | None = None, email: str | None = None, org_
             od = registrable(urlparse(org_url if "://" in org_url else "https://" + org_url).netloc)
             if not email or registrable(email.rsplit("@", 1)[-1]) != od:
                 card.signals.append(check_domain_age(client, od))
-            card.signals.append(check_staff_pages(client, card.name, org_url, staff_url))
+            card.signals.append(check_staff_pages(client, card.name, org_url, staff_url, public_only=public_only))
         else:
             card.signals.append(Signal("organization website", "could_not_check", "No organization website given, so no staff page was checked."))
         card.signals.append(check_orcid(client, card.name, org))

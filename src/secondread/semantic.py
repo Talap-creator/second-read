@@ -9,11 +9,23 @@ from __future__ import annotations
 import os
 import re
 import sys
+import threading
 
 from .sources import SourceDoc, cache_dir
 
 DEFAULT_MODEL = os.environ.get("SECONDREAD_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 SENT_RE = re.compile(r"[^.!?\n]+(?:[.!?]+|\n|$)")
+_MODELS: dict = {}  # loading the model takes seconds on a slow PC: load once per process
+_LOCK = threading.Lock()
+
+
+def _model(name: str):
+    from fastembed import TextEmbedding
+
+    with _LOCK:
+        if name not in _MODELS:
+            _MODELS[name] = TextEmbedding(model_name=name, cache_dir=str(cache_dir() / "models"))
+        return _MODELS[name]
 
 
 class SemanticIndex:
@@ -22,10 +34,9 @@ class SemanticIndex:
 
     def __init__(self, docs: list[SourceDoc], model: str | None = None):
         import numpy as np
-        from fastembed import TextEmbedding
 
         self.np = np
-        self.model = TextEmbedding(model_name=model or DEFAULT_MODEL, cache_dir=str(cache_dir() / "models"))
+        self.model = _model(model or DEFAULT_MODEL)
         self.spans: list[tuple[int, int, int]] = []  # (doc, start, end)
         texts = []
         for di, d in enumerate(docs):

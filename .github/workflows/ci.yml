@@ -3,9 +3,15 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      SECONDREAD_CACHE: ${{ github.workspace }}/.secondread-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - uses: actions/cache@v4  # the small embedding model used by the slow test (~90 MB), downloaded once
+        with:
+          path: .secondread-cache
+          key: secondread-models-v1
       - run: pip install -e ".[nlp,dev]" && python -m spacy download en_core_web_sm
       - run: pytest -q

@@ -22,6 +22,7 @@
     <div>
       <label for="email">Email they wrote from <span class="hint">(optional)</span></label><input type="text" id="email" placeholder="jane@example.edu">
       <label for="org_url" style="margin-top:12px">Organization website <span class="hint">(optional)</span></label><input type="text" id="org_url" placeholder="https://example.edu">
+      <label for="staff_url" style="margin-top:12px">Their staff or profile page <span class="hint">(optional, if you know it)</span></label><input type="text" id="staff_url" placeholder="https://example.edu/people/jane-doe">
     </div>
     <div class="actions"><button class="go" id="go" type="submit">Build card</button><span id="status" class="muted small"></span></div>
   </form>
@@ -37,8 +38,8 @@
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData();
-    for (const k of ["name", "org", "email", "org_url"]) fd.append(k, document.getElementById(k).value);
-    go.disabled = true; st.textContent = "Looking up public records… (10–30 s)";
+    for (const k of ["name", "org", "email", "org_url", "staff_url"]) fd.append(k, document.getElementById(k).value);
+    go.disabled = true; st.textContent = "Looking up public records… (usually under a minute)";
     try {
       const r = await fetch("/api/source-check", { method: "POST", body: fd });
       const c = await r.json();
@@ -49,7 +50,10 @@
           ${s.links.slice(0, 3).map((l) => `<br><a href="${esc(l)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div></div>`).join("")}
         <div class="cap" style="margin-top:16px">Check by hand</div>
         <ul>${c.manual.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
-        <div class="disclaimer">${esc(c.disclaimer)}</div></div>`;
+        <div class="disclaimer">${esc(c.disclaimer)}</div>
+        <p class="muted small">Looked up ${esc(new Date().toLocaleString())}. Public records change: keep this date with the card.
+          <button type="button" class="linkbtn" id="print">Print or save as PDF</button></p></div>`;
+      document.getElementById("print").addEventListener("click", () => window.print());
       st.textContent = "";
     } catch (err) { st.textContent = "Error: " + err.message; }
     finally { go.disabled = false; }

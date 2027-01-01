@@ -10,7 +10,13 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-WORD_RE = re.compile(r"[\w]+(?:['’][\w]+)*", re.UNICODE)
+# Currency and percent signs are tokens too, so "£94 million" never matches "$94 million" exactly.
+CURRENCY_SIGNS = "$£€¥₸₹₽₩₺₴₦₱¢"
+# A number keeps its sign and decimal point ("-5", "3.5"), so "3.5" is not "3-5" and "-5%" is not "5%".
+NUMBER_TOKEN = r"(?:(?<!\w)[-−+])?\d+(?:[.,]\d+)*(?!\w)"
+WORD_RE = re.compile(rf"{NUMBER_TOKEN}|[\w]+(?:['’][\w]+)*|[{re.escape(CURRENCY_SIGNS)}%]", re.UNICODE)
+NUMERIC_RE = re.compile(r"[-−+]?\d")
+SYMBOL_NORM = {"%": "percent"}
 
 # Spoken fillers that reporters routinely (and legitimately) drop from quotes.
 FILLERS = frozenset({"um", "uh", "uhm", "umm", "er", "erm", "ah", "hmm", "mm", "mhm"})
@@ -43,8 +49,12 @@ class Token:
 def tokenize(text: str, drop_fillers: bool = False) -> list[Token]:
     out = []
     for m in WORD_RE.finditer(text):
-        n = fold(m.group())
+        n = fold(m.group()).replace("−", "-")
+        n = SYMBOL_NORM.get(n, n)
         if drop_fillers and n in FILLERS:
+            continue
+        if n == "cent" and out and out[-1].norm == "per":  # "per cent" == "percent" == "%"
+            out[-1] = Token("percent", out[-1].start, m.end())
             continue
         out.append(Token(n, m.start(), m.end()))
     return out
@@ -85,14 +95,17 @@ class Joined:
 
 def content_words(tokens: list[Token] | list[str]) -> set[str]:
     words = [t.norm if isinstance(t, Token) else t for t in tokens]
-    return {stem(w) for w in words if w not in STOPWORDS and not w.isdigit() and len(w) > 2}
+    return {stem(w) for w in words if w not in STOPWORDS and not NUMERIC_RE.match(w) and len(w) > 2}
 
 
 def stem(w: str) -> str:
-    """Very small English suffix stripper: enough to match 'cuts'~'cut', 'rising'~'rise'."""
+    """Very small English suffix stripper: enough to match 'cuts'~'cut', 'rising'~'rise', 'approved'~'approve'."""
     for suf in ("ing", "ed", "es", "s"):
         if len(w) > len(suf) + 3 and w.endswith(suf):
-            return w[: -len(suf)]
+            w = w[: -len(suf)]
+            break
+    if len(w) > 4 and w.endswith("e"):
+        w = w[:-1]
     return w
 
 

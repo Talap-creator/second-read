@@ -64,3 +64,11 @@ blockquote.src { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line)
 .st.could_not_check { background: #fff; border: 1px dashed var(--line); color: var(--muted); }
 .sig a { color: var(--accent); word-break: break-all; font-size: 13px; }
 .disclaimer { background: var(--differs-bg); border-radius: 8px; padding: 12px 14px; font-size: 14px; margin-top: 16px; }
+/* "check context": the figure is in the source, but next to other words */
+:root { --ctx: #3d5a80; --ctx-bg: #e4ebf3; }
+.chip.context b { color: var(--ctx); }
+mark.context { background: var(--ctx-bg); border-bottom: 2px dotted var(--ctx); }
+.badge.context { background: var(--ctx-bg); color: var(--ctx); }
+.next { margin: 6px 0; font-size: 14px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+@media print { .nav, form.panel, .privacy, .linkbtn { display: none; } }

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Second Read report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root {
+  --ink: #1d1d1b; --muted: #6b6a66; --line: #e4e1da; --paper: #faf9f6; --card: #ffffff;
+  --found: #2f6f4f; --found-bg: #e6f1ea; --differs: #9a5b00; --differs-bg: #fdf0d8;
+  --nf: #a3322a; --nf-bg: #f9e3e0; --accent: #1f3a5f;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 80px; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 30px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h1 span { color: var(--muted); font-weight: 400; }
+.lede { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
+.cap { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+form.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+form.panel label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+form.panel .hint { font-weight: 400; color: var(--muted); font-size: 13px; }
+textarea, input[type=text] { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 10px; font: inherit; font-size: 14px; background: #fff; }
+textarea { min-height: 220px; resize: vertical; }
+textarea.short { min-height: 70px; }
+.actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+button.go { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 11px 22px; font-size: 15px; font-weight: 600; cursor: pointer; }
+button.go:disabled { opacity: 0.5; cursor: wait; }
+button.ghost { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer; font: inherit; }
+.summary { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 26px 0 6px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+.chip.on { outline: 2px solid var(--ink); }
+.chip.found b { color: var(--found); } .chip.differs b { color: var(--differs); } .chip.not_found b { color: var(--nf); }
+.cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; margin-top: 12px; }
+.draft { position: sticky; top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; max-height: calc(100vh - 24px); overflow: auto; }
+.drafttext { white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.65; }
+mark { cursor: pointer; border-radius: 3px; padding: 0 1px; color: inherit; }
+mark.found { background: var(--found-bg); border-bottom: 2px solid var(--found); }
+mark.differs { background: var(--differs-bg); border-bottom: 2px solid var(--differs); }
+mark.not_found { background: var(--nf-bg); border-bottom: 2px dashed var(--nf); }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; transition: box-shadow .3s; }
+.item.flash { box-shadow: 0 0 0 3px #1f3a5f55; }
+.item header { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.badge { font-weight: 700; border-radius: 4px; padding: 1px 8px; font-size: 12px; }
+.badge.found { background: var(--found-bg); color: var(--found); }
+.badge.differs { background: var(--differs-bg); color: var(--differs); }
+.badge.not_found { background: var(--nf-bg); color: var(--nf); }
+.kind { color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; }
+.who { color: var(--muted); }
+.claim { font-family: Georgia, serif; font-size: 15.5px; margin: 8px 0; }
+.diff { background: #fbfaf7; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+.diff .eq { color: var(--muted); }
+del { background: var(--nf-bg); color: var(--nf); text-decoration: line-through; padding: 0 2px; }
+ins { background: var(--found-bg); color: var(--found); text-decoration: none; padding: 0 2px; }
+blockquote.src { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fbfaf7; font-size: 14px; }
+.notes { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: #44433f; }
+.errors { color: var(--nf); font-size: 14px; }
+.privacy { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 40px; padding-top: 14px; }
+@media (max-width: 860px) { form.panel, .cols { grid-template-columns: 1fr; } .draft { position: static; max-height: none; } }
+.nav { display: flex; gap: 18px; margin-bottom: 14px; font-size: 14px; }
+.nav a { color: var(--muted); text-decoration: none; padding-bottom: 3px; }
+.nav a.on { color: var(--ink); border-bottom: 2px solid var(--ink); font-weight: 600; }
+.card-sc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-top: 24px; }
+.sig { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.sig:first-of-type { border-top: 0; }
+.sig .st { font-size: 12px; font-weight: 700; border-radius: 4px; padding: 2px 8px; align-self: start; text-align: center; }
+.st.observed { background: #e8eef6; color: var(--accent); }
+.st.not_observed { background: #f1efe9; color: #5d5b55; }
+.st.could_not_check { background: #fff; border: 1px dashed var(--line); color: var(--muted); }
+.sig a { color: var(--accent); word-break: break-all; font-size: 13px; }
+.disclaimer { background: var(--differs-bg); border-radius: 8px; padding: 12px 14px; font-size: 14px; margin-top: 16px; }
+/* "check context": the figure is in the source, but next to other words */
+:root { --ctx: #3d5a80; --ctx-bg: #e4ebf3; }
+.chip.context b { color: var(--ctx); }
+mark.context { background: var(--ctx-bg); border-bottom: 2px dotted var(--ctx); }
+.badge.context { background: var(--ctx-bg); color: var(--ctx); }
+.next { margin: 6px 0; font-size: 14px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+@media print { .nav, form.panel, .privacy, .linkbtn { display: none; } }
+</style></head>
+<body><main class="wrap"><header><h1>Second Read <span>report</span></h1>
+<p class="lede">Generated locally. Only exact matches count as <b>found</b>; everything else needs a human look.
+Sources: interview transcript (example)</p></header>
+<section id="out"></section></main>
+<script>/* Renders a Second Read report (shared by the web page and the saved HTML report). */
+(function () {
+  const LABEL = { found: "Found", differs: "Differs", context: "Check context", not_found: "Not found" };
+  const METHOD = { exact: "exact match", fuzzy: "close wording", semantic: "similar meaning only", value: "same figure",
+    surname: "surname only", "near-name": "words near the name", none: "closest passage" };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const KIND = { quote: "Quote", name: "Name", title: "Title", number: "Number", date: "Date" };
+  const ST = (s) => (own(LABEL, s) ? s : "not_found"); // status goes into class names: only known values
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function diffHtml(diff) {
+    return diff.map((d) => {
+      if (d.op === "equal") return `<span class="eq">${esc(d.draft)}</span>`;
+      let h = "";
+      if (d.draft) h += `<del title="in draft, not in source">${esc(d.draft)}</del>`;
+      if (d.source) h += `<ins title="in source">${esc(d.source)}</ins>`;
+      return h;
+    }).join(" ");
+  }
+
+  function draftHtml(draft, results) {
+    const spans = results.map((r, i) => ({ s: r.claim.start, e: r.claim.end, i, st: ST(r.status) }))
+      .filter((x) => x.e > x.s).sort((a, b) => a.s - b.s || b.e - a.e);
+    let out = "", pos = 0;
+    for (const x of spans) {
+      if (x.s < pos) continue; // nested inside a longer item (e.g. a name inside a quote)
+      out += esc(draft.slice(pos, x.s));
+      out += `<mark class="${x.st}" data-i="${x.i}" title="${LABEL[x.st]}">${esc(draft.slice(x.s, x.e))}</mark>`;
+      pos = x.e;
+    }
+    return out + esc(draft.slice(pos));
+  }
+
+  function card(r, i) {
+    const c = r.claim;
+    const who = c.speaker ? ` <span class="who">attributed to ${esc(c.speaker)}</span>` : "";
+    const of = c.person ? ` <span class="who">of ${esc(c.person)}</span>` : "";
+    let body = "";
+    if (r.next) body += `<p class="next"><b>Next:</b> ${esc(r.next)}</p>`;
+    if (r.diff && r.diff.length) body += `<div class="diff"><div class="cap">Draft vs source</div>${diffHtml(r.diff)}</div>`;
+    if (r.snippet) body += `<blockquote class="src"><div class="cap">${esc(r.source)} · ${esc(r.location)} · ${esc(own(METHOD, r.method) ? METHOD[r.method] : r.method)}${r.source_speaker ? " · speaker: " + esc(r.source_speaker) : ""}</div>${esc(r.snippet)}</blockquote>`;
+    if (r.notes && r.notes.length) body += `<ul class="notes">${r.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
+    if (!body) body = `<p class="muted">Nothing similar in the sources.</p>`;
+    const st = ST(r.status);
+    return `<article class="item ${st}" id="item-${i}" data-status="${st}">
+      <header><span class="badge ${st}">${LABEL[st]}</span><span class="kind">${own(KIND, c.kind) ? KIND[c.kind] : esc(c.kind)}</span>${who}${of}</header>
+      <p class="claim">${c.kind === "quote" ? "“" + esc(c.text) + "”" : esc(c.text)}</p>${body}</article>`;
+  }
+
+  window.renderReport = function (el, rep) {
+    const s = rep.summary;
+    const order = { differs: 0, context: 1, not_found: 2, found: 3 };
+    const rank = (r) => order[ST(r.status)];
+    const idx = rep.results.map((r, i) => i).sort((a, b) => rank(rep.results[a]) - rank(rep.results[b]) || rep.results[a].claim.start - rep.results[b].claim.start);
+    const errs = (rep.errors || []).map((e) => `<li>${esc(e)}</li>`).join("");
+    el.innerHTML = `
+      <div class="summary">
+        <button class="chip all on" data-f="all">All <b>${esc(s.total)}</b></button>
+        <button class="chip differs" data-f="differs">Differs <b>${esc(s.differs)}</b></button>
+        <button class="chip context" data-f="context">Check context <b>${esc(s.context || 0)}</b></button>
+        <button class="chip not_found" data-f="not_found">Not found <b>${esc(s.not_found)}</b></button>
+        <button class="chip found" data-f="found">Found <b>${esc(s.found)}</b></button>
+        ${rep.semantic ? "" : '<span class="muted small">meaning-level search was off</span>'}
+      </div>
+      ${errs ? `<ul class="errors">${errs}</ul>` : ""}
+      <p class="muted small">Only exact matches are marked <b>Found</b>. “Not found” means not in the sources you gave, not that it is false.
+        <b>Not checked at all:</b> quotes in single quote marks, numbers written as words in your text, place names,
+        titles written before a name (“Police Chief Ann Lee”), and who said a quote when your text says only “he” or “she”.</p>
+      <div class="cols">
+        <div class="draft"><div class="cap">Your text (unchanged)</div><div class="drafttext">${draftHtml(rep.draft || "", rep.results)}</div></div>
+        <div class="items">${idx.map((i) => card(rep.results[i], i)).join("")}</div>
+      </div>`;
+    el.querySelectorAll("mark[data-i]").forEach((m) => m.addEventListener("click", () => {
+      const it = el.querySelector("#item-" + m.dataset.i);
+      if (!it) return;
+      it.style.display = "";
+      it.scrollIntoView({ behavior: "smooth", block: "center" });
+      it.classList.add("flash"); setTimeout(() => it.classList.remove("flash"), 1200);
+    }));
+    el.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+      el.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
+      el.querySelectorAll(".item").forEach((it) => { it.style.display = b.dataset.f === "all" || it.dataset.status === b.dataset.f ? "" : "none"; });
+    }));
+  };
+})();
+</script>
+<script>renderReport(document.getElementById('out'), {"summary": {"found": 7, "differs": 3, "context": 0, "not_found": 2, "total": 12}, "semantic": true, "sources": [{"name": "interview transcript (example)", "kind": "text", "chars": 537}], "results": [{"claim": {"kind": "name", "text": "Jane Doe", "start": 0, "end": 8, "context": "Jane Doe, the director of research at the Springfield Water Authority, said the plan would cut costs by 12%.", "speaker": null, "person": null, "value": null, "extra": {}}, "status": "found", "method": "exact", "score": 1.0, "source": "interview transcript (example)", "location": "line 2, ~00:00:09", "source_text": "JANE DOE", "snippet": "[00:00:05] REPORTER: Thanks for joining. Can you introduce yourself? [00:00:09] JANE DOE: Sure. I'm Jane Doe, director of research at the Springfield Water Authority. [00:00:20] JANE DOE: We are going to fix, …", "diff": null, "notes": [], "reason": "exact", "source_speaker": null, "next": "Look at the passage shown: the same words are there."}, {"claim": {"kind": "title", "text": "director of research at the Springfield Water Authority", "start": 14, "end": 69, "context": "Jane Doe, the director of research at the Springfield Water Authority, said the plan would cut costs by 12%.", "speaker": null, "person": "Jane Doe", "value": null, "extra": {}}, "status": "found", "method": "exact", "score": 1.0, "source": "interview transcript (example)", "location": "line 2, ~00:00:09", "source_text": "Doe, director of research at the Springfield Water Authority", "snippet": "[00:00:05] REPORTER: Thanks for joining. Can you introduce yourself? [00:00:09] JANE DOE: Sure. I'm Jane Doe, director of research at the Springfield Water Authority. [00:00:20] JANE DOE: We are going to fix, um, every pipe by next summer. The plan should cut costs by about 10 percent. …", "diff": null, "notes": [], "reason": "exact", "source_speaker": null, "next": "Look at the passage shown: the same words are there."}, {"claim": {"kind": "number", "text": "12%", "start": 104, "end": 107, "context": "Jane Doe, the director of research at the Springfield Water Authority, said the plan would cut costs by 12%.", "speaker": null, "person": null, "value": [12.0, "pct"], "extra": {"at": 104}}, "status": "differs", "method": "value", "score": 5.0, "source": "interview transcript (example)", "location": "line 3, ~00:00:20", "source_text": "10 percent", "snippet": "… Water Authority. [00:00:20] JANE DOE: We are going to fix, um, every pipe by next summer. The plan should cut costs by about 10 percent. [00:01:02] JANE DOE: The board approved the budget last week, by a 5-2 vote. [00:01:30] JANE DOE: We serve about 1.2 million …", "diff": [{"op": "replace", "draft": "12%", "source": "10 percent"}], "notes": ["a different figure appears in the source in a similar context"], "reason": "figure_different", "source_speaker": null, "next": "The source gives another figure for what looks like the same thing. Check which is right."}, {"claim": {"kind": "quote", "text": "We are going to fix every pipe by next summer", "start": 110, "end": 156, "context": "\"We are going to fix every pipe by next summer,\" Doe said.", "speaker": "Doe", "person": null, "value": null, "extra": {"speaker_full": "Jane Doe"}}, "status": "found", "method": "exact", "score": 1.0, "source": "interview transcript (example)", "location": "line 3, ~00:00:20", "source_text": "We are going to fix, um, every pipe by next summer", "snippet": "… yourself? [00:00:09] JANE DOE: Sure. I'm Jane Doe, director of research at the Springfield Water Authority. [00:00:20] JANE DOE: We are going to fix, um, every pipe by next summer. The plan should cut costs by about 10 percent. [00:01:02] JANE DOE: The board approved the budget last week, by a 5-2 vote. …", "diff": null, "notes": [], "reason": "exact", "source_speaker": "JANE DOE", "next": "Look at the passage shown: the same words are there."}, {"claim": {"kind": "quote", "text": "the board approved the budget unanimously last week.", "start": 184, "end": 236, "context": "She added that \"the board approved the budget unanimously last week.\"", "speaker": null, "person": null, "value": null, "extra": {}}, "status": "differs", "method": "fuzzy", "score": 0.933, "source": "interview transcript (example)", "location": "line 4, ~00:01:02", "source_text": "The board approved the budget last week", "snippet": "… We are going to fix, um, every pipe by next summer. The plan should cut costs by about 10 percent. [00:01:02] JANE DOE: The board approved the budget last week, by a 5-2 vote. [00:01:30] JANE DOE: We serve about 1.2 million residents. The authority was founded in 1987. [00:02:10] …", "diff": [{"op": "equal", "draft": "the board approved the budget", "source": "the board approved the budget"}, {"op": "delete", "draft": "unanimously", "source": ""}, {"op": "equal", "draft": "last week", "source": "last week"}], "notes": ["close wording in source, but not the same words", "the draft does not name the speaker here, so who said it was not checked: the transcript gives 'JANE DOE'"], "reason": "quote_wording", "source_speaker": "JANE DOE", "next": "Compare word by word: the source says it differently. Quote the source, or drop the quote marks."}, {"claim": {"kind": "number", "text": "1.2 million", "start": 259, "end": 270, "context": "The authority serves 1.2 million residents and was founded in 1987.", "speaker": null, "person": null, "value": [1200000.0, ""], "extra": {"at": 21}}, "status": "found", "method": "value", "score": 5.0, "source": "interview transcript (example)", "location": "line 5, ~00:01:30", "source_text": "1.2 million", "snippet": "… percent. [00:01:02] JANE DOE: The board approved the budget last week, by a 5-2 vote. [00:01:30] JANE DOE: We serve about 1.2 million residents. The authority was founded in 1987. [00:02:10] JOHN SMITH: I think, frankly, we have waited far too long for this. …", "diff": null, "notes": [], "reason": "exact", "source_speaker": null, "next": "Look at the passage shown: the same words are there."}, {"claim": {"kind": "date", "text": "1987", "start": 300, "end": 304, "context": "The authority serves 1.2 million residents and was founded in 1987.", "speaker": null, "person": null, "value": [1987, null, null], "extra": {"at": 62}}, "status": "found", "method": "value", "score": 5.0, "source": "interview transcript (example)", "location": "line 5, ~00:01:30", "source_text": "1987", "snippet": "… budget last week, by a 5-2 vote. [00:01:30] JANE DOE: We serve about 1.2 million residents. The authority was founded in 1987. [00:02:10] JOHN SMITH: I think, frankly, we have waited far too long for this.", "diff": null, "notes": [], "reason": "exact", "source_speaker": null, "next": "Look at the passage shown: the same words are there."}, {"claim": {"kind": "date", "text": "March 3, 2026", "start": 323, "end": 336, "context": "Officials met on March 3, 2026.", "speaker": null, "person": null, "value": [2026, 3, 3], "extra": {}}, "status": "not_found", "method": "none", "score": 0.0, "source": null, "location": null, "source_text": null, "snippet": null, "diff": null, "notes": ["figure not in the sources"], "reason": "not_in_sources", "source_speaker": null, "next": "Find where this came from, or add the source that has it. Not found is not a verdict that it is false."}, {"claim": {"kind": "name", "text": "John Smyth", "start": 338, "end": 348, "context": "John Smyth, a council member, said \"this is overdue.\"", "speaker": null, "person": null, "value": null, "extra": {}}, "status": "differs", "method": "fuzzy", "score": 0.8, "source": "interview transcript (example)", "location": "line 6, ~00:02:10", "source_text": "SMITH", "snippet": "… 5-2 vote. [00:01:30] JANE DOE: We serve about 1.2 million residents. The authority was founded in 1987. [00:02:10] JOHN SMITH: I think, frankly, we have waited far too long for this.", "diff": [{"op": "replace", "draft": "Smyth", "source": "SMITH"}], "notes": ["similar spelling in the source: possible misspelling"], "reason": "name_spelling", "source_speaker": null, "next": "Check the spelling against the source."}, {"claim": {"kind": "quote", "text": "this is overdue.", "start": 374, "end": 390, "context": "John Smyth, a council member, said \"this is overdue.\"", "speaker": null, "person": null, "value": null, "extra": {}}, "status": "not_found", "method": "none", "score": 0.337, "source": null, "location": null, "source_text": null, "snippet": null, "diff": null, "notes": [], "reason": "not_in_sources", "source_speaker": null, "next": "Find where this came from, or add the source that has it. Not found is not a verdict that it is false."}, {"claim": {"kind": "quote", "text": "I think, frankly, we have waited far too long for this", "start": 393, "end": 448, "context": "\"I think, frankly, we have waited far too long for this,\" Smith said.", "speaker": "Smith", "person": null, "value": null, "extra": {}}, "status": "found", "method": "exact", "score": 1.0, "source": "interview transcript (example)", "location": "line 6, ~00:02:10", "source_text": "I think, frankly, we have waited far too long for this", "snippet": "… vote. [00:01:30] JANE DOE: We serve about 1.2 million residents. The authority was founded in 1987. [00:02:10] JOHN SMITH: I think, frankly, we have waited far too long for this.", "diff": null, "notes": [], "reason": "exact", "source_speaker": "JOHN SMITH", "next": "Look at the passage shown: the same words are there."}, {"claim": {"kind": "name", "text": "Smith", "start": 450, "end": 455, "context": "\"I think, frankly, we have waited far too long for this,\" Smith said.", "speaker": null, "person": null, "value": null, "extra": {}}, "status": "found", "method": "exact", "score": 1.0, "source": "interview transcript (example)", "location": "line 6, ~00:02:10", "source_text": "SMITH", "snippet": "… 5-2 vote. [00:01:30] JANE DOE: We serve about 1.2 million residents. The authority was founded in 1987. [00:02:10] JOHN SMITH: I think, frankly, we have waited far too long for this.", "diff": null, "notes": [], "reason": "exact", "source_speaker": null, "next": "Look at the passage shown: the same words are there."}], "draft": "Jane Doe, the director of research at the Springfield Water Authority, said the plan would cut costs by 12%. \"We are going to fix every pipe by next summer,\" Doe said. She added that \"the board approved the budget unanimously last week.\"\nThe authority serves 1.2 million residents and was founded in 1987. Officials met on March 3, 2026. John Smyth, a council member, said \"this is overdue.\"\n\"I think, frankly, we have waited far too long for this,\" Smith said.\n", "errors": []});</script>
+</body></html>

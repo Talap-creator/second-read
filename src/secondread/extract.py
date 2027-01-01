@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
+from .text import fold
 
 MONTHS = {m: i for i, m in enumerate(
     "january february march april may june july august september october november december".split(), 1)}
@@ -20,15 +21,34 @@ DATE_RE = re.compile(
 )
 SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "mn": 1e6, "billion": 1e9, "bn": 1e9, "b": 1e9,
          "trillion": 1e12, "tn": 1e12}
+CUR_SYMBOLS = "$£€¥₸₹₽₩₺₴₦₱"
+# currency words after a figure; "pounds of" is weight ("4.6 million pounds of uranium"), not money
+CUR_WORDS = {"dollar": "$", "dollars": "$", "pound": "£", "pounds": "£", "sterling": "£", "euro": "€", "euros": "€",
+             "yen": "¥", "tenge": "₸", "rupee": "₹", "rupees": "₹", "roubles": "₽", "rubles": "₽"}
 NUM_RE = re.compile(
-    r"(?<![\w.,:])(?P<cur>[$£€¥₸])?\s?(?P<int>\d{1,3}(?:,\d{3})+|\d+)(?:\.(?P<dec>\d+))?(?![:\d])"
-    r"(?:\s?(?P<pct>%|percent\b|per\s?cent\b|percentage points?\b))?"
-    r"(?:\s?(?P<scale>thousand|million|billion|trillion|mn|bn|tn|[kmbKMB])\b)?"
+    rf"(?<![\w.,:])(?P<sign>[-−](?=(?:[A-Z]{{1,2}})?[{CUR_SYMBOLS}]?\d))?"
+    rf"(?:(?P<cur>(?:US|AU|NZ|HK|CA|[ACSR])?[{CUR_SYMBOLS}])\s?)?"
+    r"(?P<int>\d{1,3}(?:,\d{3})+|\d+)(?:\.(?P<dec>\d+))?(?![:\d])"
+    r"(?:\s?(?P<pp>percentage points?\b|pp\b)|\s?(?P<pct>%|percent\b|per\s?cent\b))?"
+    # a bare one-letter scale must touch the digits ("£94m", "5k"); "100 m race" is metres, not millions
+    r"(?:\s?(?P<scale>thousand|million|billion|trillion|mn|bn|tn)\b|(?P<scale1>[kmbKMB])\b)?"
     r"(?:\s?(?P<pct2>%|percent\b|per\s?cent\b))?"
+    rf"(?:\s(?P<curw>{'|'.join(CUR_WORDS)})\b(?!\s+of\b))?",
+    re.IGNORECASE,
 )
 WORD_NUMS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
              "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
-             "hundred": 100, "dozen": 12}
+             "dozen": 12}
+NUMBER_WORDS = set(WORD_NUMS) | {"thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+                                 "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million", "billion",
+                                 "trillion", "and"}
+# a number word counts only when it stands alone: not "twenty-five", "two million", "three thousand"
+WORD_NUM_RE = re.compile(
+    rf"(?<![-‐–\w])(?P<w>{'|'.join(WORD_NUMS)})\b"
+    r"(?![-‐–]\w)(?!\s+(?:hundred|thousand|million|billion|trillion|dozen)\b)(?=\s+[a-z]{3,})",
+    re.IGNORECASE,
+)
+COUNTED_RE = re.compile(r"\s+[a-z]{3,}")  # "7 people": a small number followed by a word is a count, not noise
 QUOTE_RES = [re.compile(r"“([^”]{2,2000})”"), re.compile(r'"([^"\n]{2,2000})"')]
 NAME_TOKEN = r"[A-Z][\w'’.-]+"
 WHO = rf"(?P<who>{NAME_TOKEN}(?:\s+{NAME_TOKEN}){{0,3}}|he|she|they|it)"
@@ -71,6 +91,13 @@ def sentence_around(text: str, start: int, end: int) -> str:
     b_candidates = [i for i in (text.find(". ", end), text.find("\n", end)) if i != -1]
     b = min(b_candidates) if b_candidates else len(text)
     return text[a + 1 : b + 1].strip()
+
+
+def offset_in_sentence(text: str, start: int) -> int:
+    """Where `start` falls inside sentence_around(text, start, ...)."""
+    a = max(text.rfind(". ", 0, start), text.rfind("\n", 0, start)) + 1
+    raw = text[a:start]
+    return len(raw) - (len(raw) - len(raw.lstrip()))
 
 
 def extract_quotes(text: str, min_words: int = 3) -> list[Claim]:
@@ -153,13 +180,31 @@ def parse_number(m: re.Match) -> tuple:
     raw = m.group("int").replace(",", "")
     val = float(raw + ("." + m.group("dec") if m.group("dec") else ""))
     scale = (m.group("scale") or "").lower()
+    s1 = m.group("scale1")
+    # "£94m", "5k", "1.2m viewers" are scales; "100m race" is metres
+    if s1 and (m.group("cur") or m.group("curw") or s1.lower() == "k" or m.group("dec")):
+        scale = s1.lower()
     if scale:
         val *= SCALE[scale]
-    unit = "pct" if (m.group("pct") or m.group("pct2")) else (("cur" + m.group("cur")) if m.group("cur") else "")
+    if m.group("sign"):
+        val = -val
+    cur = m.group("cur")
+    if cur:
+        cur = cur.upper()
+        cur = cur[2:] if cur.startswith("US") else cur  # US$ is the plain dollar sign in US copy
+    elif m.group("curw"):
+        cur = CUR_WORDS[m.group("curw").lower()]
+    if m.group("pp"):
+        unit = "pp"
+    elif m.group("pct") or m.group("pct2"):
+        unit = "pct"
+    else:
+        unit = ("cur" + cur) if cur else ""
     return (val, unit)
 
 
-def extract_numbers(text: str, skip: list[tuple[int, int]] = ()) -> list[Claim]:
+def extract_numbers(text: str, skip: list[tuple[int, int]] = (), words: bool = False) -> list[Claim]:
+    """Numbers and dates. `words=True` (used for sources) also reads small number words ('seven people')."""
     out, taken = [], list(skip)
 
     def free(s, e):
@@ -180,13 +225,25 @@ def extract_numbers(text: str, skip: list[tuple[int, int]] = ()) -> list[Claim]:
         if not free(s, e) or not token:
             continue
         val, unit = parse_number(m)
-        is_year = unit == "" and m.group("dec") is None and "," not in m.group("int") and 1900 <= val <= 2099 and not m.group("scale")
-        if unit == "" and val < 10 and not m.group("dec") and not m.group("scale"):
-            continue  # single digits are mostly noise (list numbers, "3 people" kept below via context? skip)
+        is_year = (unit == "" and m.group("dec") is None and "," not in m.group("int") and 1900 <= val <= 2099
+                   and not m.group("scale") and not m.group("sign"))
+        if unit == "" and abs(val) < 10 and not m.group("dec") and not m.group("scale") \
+                and not COUNTED_RE.match(text, m.end()):
+            continue  # a lone single digit is mostly noise (list numbers, page refs); "7 people" is kept
         kind = "date" if is_year else "number"
         value = (int(val), None, None) if is_year else (val, unit)
-        out.append(Claim(kind, token, s, s + len(m.group().rstrip()), context=sentence_around(text, s, e), value=value))
+        out.append(Claim(kind, token, s, s + len(m.group().rstrip()), context=sentence_around(text, s, e), value=value,
+                         extra={"at": offset_in_sentence(text, s)}))
         taken.append((s, e))
+    if words:
+        for m in WORD_NUM_RE.finditer(text):
+            before = re.findall(r"\w+", text[max(0, m.start() - 40) : m.start()].lower())[-2:]
+            if before and (before[-1] in NUMBER_WORDS - {"and"}
+                           or before[-1] == "and" and len(before) == 2 and before[0] in ("hundred", "thousand")):
+                continue  # "thirty two", "two hundred and five": part of a bigger number
+            if free(m.start(), m.end()):
+                out.append(Claim("number", m.group(), m.start(), m.end(), context=sentence_around(text, m.start(), m.end()),
+                                 value=(float(WORD_NUMS[m.group("w").lower()]), "")))
     return sorted(out, key=lambda c: c.start)
 
 
@@ -199,6 +256,6 @@ def extract_all(text: str, min_quote_words: int = 3) -> list[Claim]:
     for q in quotes:
         if q.speaker:
             for p in people:
-                if q.speaker != p.text and p.text.split()[-1] == q.speaker.split()[-1]:
+                if q.speaker != p.text and fold(p.text.split()[-1]) == fold(q.speaker.split()[-1]):
                     q.extra["speaker_full"] = p.text
     return sorted(quotes + people + titles + numbers, key=lambda c: (c.start, c.kind))

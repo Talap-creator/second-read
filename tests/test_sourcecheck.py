@@ -56,3 +56,19 @@ def test_card_never_contains_verdict_words():
         assert w not in text.replace("not evidence that a person is fake", "")
     assert "not a verdict" in card.disclaimer
     assert any(s.status in ("not_observed", "could_not_check") for s in card.signals)
+
+
+def test_shared_public_suffix_is_not_a_match():
+    # review finding: x@evil.com.tr was reported as matching https://bank.com.tr
+    assert checks.registrable("evil.com.tr") != checks.registrable("bank.com.tr")
+    s = checks.check_email_domain("x@evil.com.tr", "https://bank.com.tr")[0]
+    assert s.status == "not_observed"
+    s = checks.check_email_domain("a@alice.github.io", "https://bob.github.io")[0]
+    assert s.status == "not_observed"
+
+
+def test_blank_name_is_refused():
+    import pytest
+
+    with pytest.raises(ValueError):
+        checks.build_card("   ")

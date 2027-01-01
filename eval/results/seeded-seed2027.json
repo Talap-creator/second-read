@@ -1,0 +1,4100 @@
+{
+  "note": "SYNTHETIC: errors inserted by rule into sentences copied from the eval sources",
+  "run": {
+    "run_at_utc": "2027-01-01T12:42:06+00:00",
+    "commit": "c1969b470995e8d1ca4b9ee388d28f7c1599c665",
+    "src_uncommitted_changes": false,
+    "python": "3.12.6",
+    "packages": {
+      "second-read": "0.1.0",
+      "rapidfuzz": "4.0.1",
+      "spacy": "3.8.21",
+      "en-core-web-sm": "3.8.0",
+      "fastembed": "0.10.1",
+      "trafilatura": "2.4.0",
+      "pypdf": "7.4.2"
+    },
+    "seed": 2027,
+    "semantic": false,
+    "source_sha256": {
+      "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html": "3467c60df923020f8c35b7c1723c8bc0738a9eb0f888c11a07c7f9c01cc7be3b",
+      "https://dors.dk/files/media/F26_Kap_I.pdf": "f2f2bcda64f24c5fef0df3dcebb38de1b5b86c2cd5b7bc71a955cd4c69d26f0f",
+      "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman": "b546bbfa039a57a76ff55c027d42f0687cc2145354e232df2d6776d66e1071f7",
+      "https://en.wikipedia.org/wiki/Andy_Weir": "917e2c9666bf9addb65cb2eb2242dff409411d0f4cc550e0ed5c42ad315fcb4c",
+      "https://en.wikipedia.org/wiki/Brit_Bennett": "713d507ac162b9e48991ab0a2705ddcf1f9f92711d400312f06b354884ac70eb",
+      "https://en.wikipedia.org/wiki/Delia_Owens": "c8de1ec2e9e5646a603d727aace179df1fd437e06d6b6ad82fb90ee07ccc9aed",
+      "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan": "54a2691a0d5cdf1b167c7f2dda81ed9a9e5e16ebf74805676fc16452c06ac3c7",
+      "https://en.wikipedia.org/wiki/Ian_McEwan": "a87957420f89805869589fe5622dc0c7fa62580e185ea7cd6209e10489d32f35",
+      "https://en.wikipedia.org/wiki/Isabel_Allende": "52ad5b512d0eb7a423b18a486144f42d2df6f123ac2ca14199590b8696423977",
+      "https://en.wikipedia.org/wiki/Jess_Walter": "22048a372184e30605fb358ed24ac85210522a9cfe9ade2344babf8ed752efd4",
+      "https://en.wikipedia.org/wiki/Maggie_O%27Farrell": "a93b7cdee95fe2eac367e634edcdf01d92ccf2954c2cc689f75ede389490bc0f",
+      "https://en.wikipedia.org/wiki/Min_Jin_Lee": "4739e891c10d8c1e4567cde5d6bfab09d89c789ff96797a6d6ba61db4180e99e",
+      "https://en.wikipedia.org/wiki/Percival_Everett": "7a28c2ef3b1054a9709deadb5a9377a510af2a4edd5bbe53937247bb8e7dad4f",
+      "https://en.wikipedia.org/wiki/Ray_Bradbury": "3f86f95f1523c004a2d9266eec78f26f636a74d3450848c3b632c7f074fcdeb7",
+      "https://en.wikipedia.org/wiki/Rebecca_Makkai": "840ac084b3d44b2fa656a8a50eb7d2ba7f07a7bb180d6289cb13d9e3ac5c83e8",
+      "https://en.wikipedia.org/wiki/Rumaan_Alam": "055e8e853cc1b4e5eb370e9a6122db2c1ab14356b3f9305c8c2deb1b79377a93",
+      "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid": "6ab277cfb1245911106f08b786ef5830d70922642c22e222eab3f731a487f79a",
+      "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc": "af9d43512b58b195ff1ec8a597035db9c5e9833f7441c0e9fc41b0bf0626e43a",
+      "https://github.com/matplotlib/matplotlib/issues/31130": "3e472df0a83563c06f95f5b3fe10c5a3d829b261876394a130c3cc330cd2c4dc",
+      "https://github.com/matplotlib/matplotlib/pull/31132": "17da336205abf69f82d89fc8be3018dd66d9653373c323c52b41e8a54e82cbbe",
+      "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/": "8622a4cc418b7a0e1db03510bbbe263fa4cbc0be2d20e76332770fad2090ef5d",
+      "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/": "9a7adfe01f6462240357074eb6ef04cdd7fcc3b890a3c6214c817135dc9d9980",
+      "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/": "c6bb8d250e92290a189efd14b7dbe9f7ffa740a9e809f90acb8ff07dc346b701",
+      "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u": "4ffc5dfaab4c5ae9bfd9f41190550c7cd1a240d55f2e61c71f6a1e74ad2c7577"
+    }
+  },
+  "totals": {
+    "sources": 22,
+    "error_items_checked": 321,
+    "errors_marked_found": 0,
+    "control_items_checked": 166,
+    "controls_found": 164,
+    "not_extracted": 13
+  },
+  "by_edit": {
+    "name/first_name_swap": {
+      "items": 49,
+      "differs": 46,
+      "not_extracted": 3
+    },
+    "name/none": {
+      "items": 54,
+      "found": 47,
+      "not_extracted": 7
+    },
+    "name/surname_letters": {
+      "items": 50,
+      "differs": 40,
+      "not_found": 7,
+      "not_extracted": 3
+    },
+    "number/figure_change": {
+      "items": 44,
+      "differs": 44
+    },
+    "number/none": {
+      "items": 44,
+      "found": 42,
+      "differs": 1,
+      "context": 1
+    },
+    "quote/negation": {
+      "items": 41,
+      "differs": 41
+    },
+    "quote/none": {
+      "items": 75,
+      "found": 75
+    },
+    "quote/word_drop": {
+      "items": 68,
+      "differs": 68
+    },
+    "quote/word_swap": {
+      "items": 75,
+      "differs": 75
+    }
+  },
+  "items": [
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://github.com/matplotlib/matplotlib/pull/31132",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_found",
+      "reason": "not_in_sources"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-gatekeeping-in-open-source-the-scott-shambaugh-story.html",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "context",
+      "reason": "figure_context"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mining.com/anfield-energy-secures-draft-state-approvals-for-utah-uranium-mill/",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_found",
+      "reason": "not_in_sources"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_rounded"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_found",
+      "reason": "not_in_sources"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_surname_only"
+    },
+    {
+      "source": "https://finviz.com/news/408563/anfield-energy-receives-draft-renewed-radioactive-materials-license-and-draft-groundwater-discharge-permit-for-shootaring-canyon-mill-from-utah-dwmrc",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_found",
+      "reason": "not_in_sources"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://www.pa.gov/agencies/pda/newsroom/shapiro-admin-celebrates-groundbreaking-on--94-m-pa-vet-lab-at-u",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://www.mychesco.com/a/education/penn-vet-starts-construction-on-94-million-chester-county-lab/",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_rounded"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_surname_only"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Isabel_Allende",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rebecca_Makkai",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andy_Weir",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_found",
+      "reason": "not_in_sources"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_surname_only"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Brit_Bennett",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Taylor_Jenkins_Reid",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Min_Jin_Lee",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rumaan_Alam",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rumaan_Alam",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rumaan_Alam",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_found",
+      "reason": "not_in_sources"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rumaan_Alam",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rumaan_Alam",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Rumaan_Alam",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_found",
+      "reason": "not_in_sources"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_surname_only"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Maggie_O%27Farrell",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_surname_only"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Percival_Everett",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Delia_Owens",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_surname_only"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Sagan",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "not_extracted",
+      "reason": null
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Jess_Walter",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Andr%C3%A9_Aciman",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "negation",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "quote",
+      "edit": "word_drop",
+      "expected": "error",
+      "status": "differs",
+      "reason": "quote_wording"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "number",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "number",
+      "edit": "figure_change",
+      "expected": "error",
+      "status": "differs",
+      "reason": "figure_different"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "none",
+      "expected": "correct",
+      "status": "found",
+      "reason": "exact"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "first_name_swap",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_first"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Ian_McEwan",
+      "type": "name",
+      "edit": "surname_letters",
+      "expected": "error",
+      "status": "differs",
+      "reason": "name_spelling"
+    }
+  ]
+}

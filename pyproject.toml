@@ -20,12 +20,14 @@ dependencies = [
   "python-multipart>=0.0.9",
   "dnspython>=2.6",
   "pyyaml>=6.0",
+  "tldextract>=5.1",
 ]
 
 [project.optional-dependencies]
 nlp = ["spacy>=3.7", "fastembed>=0.3"]
 audio = ["faster-whisper>=1.0", "av<16"]  # av 16+ breaks faster-whisper 1.2 decode_audio
 dev = ["pytest>=8"]
+build = ["pyinstaller>=6.11"]  # desktop app / Windows installer, see packaging/
 
 [project.scripts]
 second-read = "secondread.cli:main"

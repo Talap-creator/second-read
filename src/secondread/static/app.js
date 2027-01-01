@@ -10,7 +10,11 @@
     fd.append("urls", document.getElementById("urls").value);
     fd.append("semantic", document.getElementById("semantic").checked ? "true" : "false");
     for (const file of document.getElementById("files").files) fd.append("files", file);
-    go.disabled = true; st.textContent = "Checking… (the first run downloads a small model)";
+    const audio = [...document.getElementById("files").files].some((x) => /\.(mp3|wav|m4a|ogg|flac|mp4|webm|aac)$/i.test(x.name));
+    go.disabled = true;
+    st.textContent = audio
+      ? "Transcribing the audio on this computer… The first audio file downloads a speech model (about 140 MB); an hour of audio can take several minutes on a slow computer."
+      : "Checking…";
     try {
       const r = await fetch("/api/check", { method: "POST", body: fd });
       const data = await r.json();
